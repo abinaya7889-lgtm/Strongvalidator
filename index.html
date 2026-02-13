@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Strong Key Validator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 350px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #764ba2;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: 2px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #667eea;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #5a67d8;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        ul {
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🔐 Strong Key Validator</h1>
+
+    <input type="password" id="password" placeholder="Enter your password">
+
+    <button onclick="checkStrength()">Check Strength</button>
+
+    <div class="result" id="result"></div>
+
+    <ul>
+        <li>✔ At least 8 characters</li>
+        <li>✔ Uppercase letter (A-Z)</li>
+        <li>✔ Lowercase letter (a-z)</li>
+        <li>✔ Number (0-9)</li>
+        <li>✔ Special character (@#$%^&*)</li>
+    </ul>
+
+    <div class="footer">
+        Cyber Security Mini Project | Developed by Abinaya
+        
+    </div>
+</div>
+
+<script>
+function checkStrength() {
+    let password = document.getElementById("password").value;
+    let result = document.getElementById("result");
+
+    let strength = 0;
+
+    if (password.length >= 8) strength++;
+    if (/[A-Z]/.test(password)) strength++;
+    if (/[a-z]/.test(password)) strength++;
+    if (/[0-9]/.test(password)) strength++;
+    if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) strength++;
+
+    if (strength === 5) {
+        result.style.color = "green";
+        result.innerHTML = "Strong Password 💪";
+    } 
+    else if (strength >= 3) {
+        result.style.color = "orange";
+        result.innerHTML = "Medium Password ⚠";
+    } 
+    else {
+        result.style.color = "red";
+        result.innerHTML = "Weak Password ❌";
+    }
+}
+</script>
+
+</body>
+</html>
